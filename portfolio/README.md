@@ -1,12 +1,11 @@
 # AYAZ — Personal Portfolio
 
-Premium, responsive personal portfolio for **Shaik Ayaz Dadavali**. Built with React 19, Vite, React Router and Lucide icons.
+Premium responsive personal portfolio for Shaik Ayaz Dadavali, built with React 19 and Vite.
 
-## Features
-- Responsive dark / olive portfolio with About, Skills, Projects, Experience, Education, Achievements, Events and Contact sections.
-- `/admin` content studio with editable profile/about content and add/edit/delete controls for skills, projects, experience, education, achievements and events.
-- Local browser persistence for development preview.
-- Optional Supabase persistence and email/password sign-in foundation.
+## Included
+- Public portfolio: About, Skills, Projects, Experience, Education, Achievements, Events and Contact.
+- Content Studio for editing profile/about and adding, editing or deleting portfolio entries.
+- Browser-local persistence for quick content updates.
 - Vercel SPA rewrite configuration.
 
 ## Run locally
@@ -15,21 +14,10 @@ npm install
 npm run dev
 ```
 
-## Supabase setup
-1. Create a Supabase project.
-2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. Run `supabase/schema.sql` in the Supabase SQL editor.
-4. Create your admin identity in Supabase Auth and disable public sign-ups.
-5. Complete and test the policies in `supabase/SECURITY.md` before enabling production writes.
-
-Never place a Supabase service-role key in frontend code. Admin routes must be protected by server/database authorization.
+## Content Studio limitation
+The current Content Studio saves edits in the current browser's localStorage. This is a working local editing experience, **not a shared production CMS**. Visitors on other devices will not see your edits. Before public launch, connect a backend such as Supabase, implement administrator-only authentication and row-level security, and test all access policies. Never put service-role keys in frontend environment variables.
 
 ## Deploy to Vercel
-1. Push this repository to GitHub.
-2. Import it in Vercel.
-3. Framework preset: Vite; Build command: `npm run build`; Output directory: `dist`.
-4. Add Supabase environment variables after configuring Supabase.
-5. Deploy.
+Import this repository and set **Root Directory** to `portfolio`. Framework: Vite. Build command: `npm run build`. Output directory: `dist`.
 
-## Personalize before launch
-Review `src/data/portfolio.js`. Replace sample social destinations, validate project/status/achievement descriptions, and add approved screenshots and a current resume.
+Review contact links and personal details in `src/data.js` before publishing.
